@@ -72,8 +72,8 @@ function TopicNode({ data }) {
       style={{ '--c': data.color }}
       onPointerEnter={() => data.setHovered(`t-${data.topic.id}`)}
       onPointerLeave={() => data.setHovered(null)}>
-      <Handle type="target" position={Position.Top} style={{ top: '50%', left: '50%', opacity: 0 }} />
-      <Handle type="source" position={Position.Top} style={{ top: '50%', left: '50%', opacity: 0 }} />
+      <Handle type="target" position={Position.Top} style={{ top: '70%', left: '70%', opacity: 0 }} />
+      <Handle type="source" position={Position.Top} style={{ top: '70%', left: '70%', opacity: 0 }} />
       <div className="mn-topic-body">
         <span className="mn-topic-dot" />
         <span className="mn-topic-label">{data.topic.label}</span>
@@ -94,8 +94,8 @@ const nodeTypes = {
 function generateLayout() {
   const nodes = [];
   const edges = [];
-  const moduleRadius = 380;
-  const topicRadius = 240;
+  const moduleRadius = 600; // Increased spacing significantly
+  const topicRadius = 380; // Pushed topics further from modules
   const moduleAngles = [-90, 30, 150];
   const origin = [0.5, 0.5];
 
@@ -134,7 +134,7 @@ function generateLayout() {
     // Sort just in case order isn't perfect, though data.js is strictly ordered
     topics.sort((a, b) => a.order - b.order);
 
-    const spreadDeg = 24;
+    const spreadDeg = 32;
 
     topics.forEach((topic, ti) => {
       // Reversing offset to draw clockwise (top-to-bottom reading order)
