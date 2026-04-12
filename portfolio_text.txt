@@ -1,0 +1,298 @@
+Portfolio keuzemodule Cybersecurity 
+Yazan Dawud, 2233343 
+10 april 2026 
+ 
+ 
+ 
+ 
+ 
+ 
+Pagina 2 
+Inhoudsopgave 
+Inleiding ......................................................................................................................................................... 3 
+Module 1, Wat is cybersecurity..................................................................................................................... 3 
+WS1.1 Inleiding Cybercrime .................................................................................................................... 3 
+WS1.2 Risicomanagement en wet- en regelgeving .................................................................................. 3 
+WS1.3 Governance ................................................................................................................................. 4 
+WS1.4 Risicoanalyse en -assessment ...................................................................................................... 4 
+WS1.5 Beveiligingsmaatregelen .............................................................................................................. 4 
+Reflectie op formatieve toets WS1 ......................................................................................................... 4 
+Challenge WS1 ....................................................................................................................................... 4 
+Module 2, Hoe word je weerbaar ................................................................................................................. 5 
+WS2.0A Weerbaarheid ........................................................................................................................... 5 
+WS2.1 ISMS en CISO ............................................................................................................................... 5 
+WS2.2 BCM en crisismanagement .......................................................................................................... 5 
+WS2.3 Secure software development ..................................................................................................... 5 
+WS2.4 Weerbaarheid software ............................................................................................................... 5 
+WS2.5 Weerbaar tegen cybercrime ........................................................................................................ 6 
+Reflectie op formatieve toets WS2 ......................................................................................................... 6 
+Challenge WS2 ....................................................................................................................................... 6 
+Module 3, Mens en techniek......................................................................................................................... 6 
+WS NCSC, APT-actoranalyse.................................................................................................................... 6 
+WS3.2 Crisismanagement ....................................................................................................................... 7 
+WS3.3 Gesprekspartner zijn .................................................................................................................... 7 
+WS3.4 Cyber Kill Chain, Reconnaissance ................................................................................................. 7 
+WS Security & AI ..................................................................................................................................... 7 
+WS3.5 Cyber Kill Chain, Weaponization .................................................................................................. 7 
+WS3.6 Forensics ..................................................................................................................................... 8 
+Reflectie op formatieve toets WS3 ......................................................................................................... 8 
+Challenge WS3 ....................................................................................................................................... 8 
+Eindreflectie en conclusie ............................................................................................................................. 8 
+Pagina 3 
+Inleiding 
+Welkom bij mijn portfolio voor de keuzemodule Cybersecurity. In dit document neem ik je mee in mijn 
+ontwikkeling gedurende de drie modules: Wat is cybersecurity, Hoe word je weerbaar en Mens en 
+techniek. Waar ik aan het begin van de keuzemodule cybersecurity vooral zag als een technisch 
+vraagstuk, heb ik geleerd dat het draait om een samenspel van beleid, techniek, menselijk gedrag en 
+risicomanagement. In dit portfolio reflecteer ik per workshop op mijn aanpak, mijn bijdrage en vooral op 
+wat ik heb geleerd. 
+Module 1, Wat is cybersecurity 
+Module 1 vormde voor mij de basis van de keuzemodule. In deze fase leerde ik vooral om cybersecurity 
+breder te bekijken dan alleen techniek. Dreigingen, wetgeving, governance en risicoanalyse kwamen hier 
+voor het eerst echt samen. Juist daardoor begon ik beter te begrijpen waarom cybersecurity een 
+organisatievraagstuk is en niet alleen een IT-vraagstuk. 
+WS1.1 Inleiding Cybercrime 
+Deze workshop liet mij inzien dat cyberincidenten veel verder gaan dan alleen een hack of een technisch 
+lek. Door dreigingsrapporten te vergelijken werd duidelijk dat organisaties niet alleen schade kunnen 
+oplopen in systemen, maar ook in continuïteit, reputatie en vertrouwen. Dat inzicht was voor mij 
+belangrijk, omdat ik in het begin nog vooral dacht vanuit kwetsbaarheden en tools. 
+Wat ik hier vooral van heb geleerd, is dat een goede analyse begint bij context. Wie wordt geraakt, wat is 
+de impact en waarom is het relevant voor een organisatie? Die manier van denken komt later in de 
+keuzemodule steeds terug. Bewijs bij dit onderdeel is de infographic met de hoofdboodschap en de 
+onderliggende vergelijking van bronnen.  
+ 
+WS1.2 Risicomanagement en wet- en regelgeving 
+Bij dit onderdeel werd voor mij duidelijk dat beveiliging niet alleen gaat over wat technisch mogelijk is, 
+maar ook over wat organisaties aantoonbaar moeten organiseren. Door kaders zoals AVG, ISO 27001, 
+Pagina 4 
+NIST en NIS2 naast elkaar te zetten, zag ik dat cybersecurity ook draait om verantwoordelijkheid, 
+aantoonbaarheid en structuur. 
+Mijn groei zat hier vooral in het leren vergelijken van kaders zonder ze door elkaar te halen. Ik merkte 
+dat privacy, compliance en informatiebeveiliging sterk verbonden zijn, maar niet hetzelfde betekenen. 
+Dat onderscheid kan ik nu veel duidelijker uitleggen dan aan het begin van de module. Bewijs bij dit 
+onderdeel is de matrix met wet- en regelgeving en de bijbehorende uitwerking van vragen en 
+antwoorden.
+ 
+WS1.3 Governance 
+De governance-opdracht was voor mij een kantelpunt, omdat ik hier zag hoe beleid, rollen en 
+verantwoordelijkheden samenkomen in de praktijk. Door het informatiebeveiligingsbeleid en 
+privacybeleid van Avans te analyseren, werd zichtbaar dat security alleen werkt als 
+verantwoordelijkheden duidelijk zijn belegd en er ook gestuurd wordt op naleving en gedrag. 
+Wat ik hier vooral heb geleerd, is dat goed beleid op zichzelf niet genoeg is. Soft controls, awareness en 
+voorbeeldgedrag zijn net zo belangrijk als formele regels. Daardoor ben ik governance minder gaan zien 
+als ‘papierwerk’ en meer als een voorwaarde om security echt te laten werken. Bewijs bij dit onderdeel is 
+de analyse van het Avans-beleid en het advies aan de CISO. 
+WS1.4 Risicoanalyse en -assessment 
+Deze workshop maakte voor mij concreet hoe je van losse dreigingen naar een echte risicoanalyse komt. 
+Ik leerde hier denken vanuit kroonjuwelen, kwetsbaarheden, bedreigingen, kans, impact en mogelijke 
+gevolgen. Vooral het onderscheid tussen IT en OT hielp mij om risico’s beter in hun context te plaatsen. 
+De belangrijkste groei zat hier in het structureren van onzekerheid. In plaats van alleen te benoemen wat 
+fout kan gaan, leerde ik onderbouwen waarom iets een serieus risico is en wat de mogelijke 
+consequenties zijn. Dat maakte mijn analyses concreter en verdedigbaarder. Bewijs bij dit onderdeel is 
+de uitwerking van de risicoanalyse, inclusief de eerste bow-tie en de risico-inschatting. 
+ 
+ 
+ 
+Pagina 5 
+WS1.5 Beveiligingsmaatregelen 
+In deze workshop werd duidelijk dat een risicoanalyse pas echt waarde krijgt als je er passende 
+maatregelen aan kunt koppelen. Ik vond dit een sterk onderdeel, omdat ik hier niet alleen nadacht over 
+wát het risico is, maar ook over hoe je het op een realistische manier kunt verkleinen. 
+Wat ik hier heb geleerd, is dat geen enkele maatregel op zichzelf voldoende is. Juist de combinatie van 
+technische, organisatorische en menselijke maatregelen maakt een oplossing geloofwaardig. Ik ben 
+daardoor meer gaan denken in lagen van verdediging in plaats van één ‘juiste’ maatregel. Bewijs bij dit 
+onderdeel is de bow-tie met maatregelen en de nieuwe risico-inschatting. 
+ 
+Pagina 6 
+ 
+Reflectie op formatieve toets WS1 
+De reflectie op het debat liet mij vooral zien hoe belangrijk het is om standpunten goed te onderbouwen. 
+In een discussie over cybersecurity is het niet genoeg om iets alleen logisch te vinden, je moet ook 
+kunnen uitleggen waarom een keuze passend is binnen risico, context en verantwoordelijkheden. 
+Voor mijn ontwikkeling was dit waardevol, omdat ik hierdoor beter ben gaan letten op argumentatie. Ik 
+merkte dat ik niet alleen technische kennis nodig had, maar ook de vaardigheid om keuzes helder en 
+overtuigend te verwoorden. Dat is ook belangrijk voor het CGI en voor toekomstige adviesrollen. 
+Challenge WS1 
+De challenge van module 1 bracht meerdere onderdelen samen. Hier kwam de lijn van dreiging, 
+risicoanalyse en maatregelvorming duidelijk terug. Ik vond dit waardevol, omdat ik niet meer alleen in 
+losse opdrachten werkte, maar moest laten zien dat ik de samenhang tussen de onderdelen begreep. 
+Terugkijkend zie ik deze challenge vooral als het moment waarop de basis van mijn denkwijze is gelegd. 
+Ik ging minder denken in afzonderlijke termen en meer in oorzaak, gevolg en beheersing. Bewijs bij dit 
+onderdeel is de presentatie met het bow-tie-diagram en het maatregelenpakket. 
+Module 2, Hoe word je weerbaar 
+In module 2 verschoof mijn aandacht van het begrijpen van cybersecurity naar het organiseren van 
+weerbaarheid. Waar module 1 vooral ging over dreigingen en analyse, draaide het hier meer om 
+voorbereiding, continuïteit, secure development en herstel. Hierdoor begon ik beter te zien dat 
+weerbaarheid niet ontstaat tijdens een incident, maar vooral in de keuzes die je daarvoor al maakt. 
+WS2.0A Weerbaarheid 
+De gastpresentatie en de vragen daaromheen gaven voor mij een praktisch beeld van weerbaarheid 
+binnen een echte organisatie. Het liet zien dat security in de praktijk vaak draait om afhankelijkheden, 
+samenwerking en keuzes onder druk, niet alleen om ideale modellen. 
+Pagina 7 
+Wat ik hier vooral uit meenam, is dat weerbaarheid iets is dat je moet onderhouden. Het gaat om 
+voorbereiding, duidelijkheid in rollen en het vermogen om snel te schakelen als het misgaat. Dat 
+perspectief hielp mij later bij BCM, crisismanagement en secure software development. 
+WS2.1 ISMS en CISO 
+Bij dit onderdeel werd voor mij duidelijk wat een ISMS in de praktijk toevoegt. Door casussen te bekijken 
+merkte ik dat incidenten vaak niet alleen escaleren door technische fouten, maar ook door onduidelijke 
+processen, slechte afstemming of onvoldoende voorbereiding. 
+Mijn groei zat hier in het zien van de rol van de CISO als verbindende functie. Ik keek eerst vooral naar 
+securitymaatregelen, maar leerde hier dat iemand ook overzicht moet houden over risico’s, processen 
+en verbeteringen. Bewijs bij dit onderdeel is de podcast met de uitwerking van de casestudies. 
+WS2.2 BCM en crisismanagement 
+Dit onderdeel vond ik één van de sterkere bewijsstukken in de keuzemodule, omdat het Business 
+Continuity Plan concreet laat zien hoe je nadenkt over uitval, herstel en prioriteiten. De Billy Bonka-casus 
+maakte duidelijk dat continuïteit niet abstract is, maar direct raakt aan productie, communicatie en 
+bestuurlijke keuzes. 
+Wat ik hier het meest van heb geleerd, is dat herstelvolgorde en kritieke processen vooraf doordacht 
+moeten zijn. Tijdens een incident is daar weinig tijd meer voor. Daardoor kijk ik nu veel serieuzer naar 
+RTO, RPO, afhankelijkheden en crisisrollen. Bewijs bij dit onderdeel is het BCP en de bijbehorende 
+presentatie. 
+WS2.3 Secure software development 
+Deze workshop sloot goed aan bij mijn technische interesse, maar gaf daar ook meer structuur aan. Niet 
+alleen het bouwen van software stond centraal, maar vooral de vraag hoe je security al tijdens ontwerp 
+en ontwikkeling meeneemt. Onderwerpen als threat modeling, attack surface en secure requirements 
+maakten dat concreet. 
+Mijn ontwikkeling zat hier vooral in het vooraf leren denken. In plaats van beveiliging achteraf toe te 
+voegen, leerde ik meer kijken naar ontwerpkeuzes, risico’s in de keten en ontwikkelafspraken binnen een 
+team. 
+WS2.4 Weerbaarheid software 
+Dit was voor mij één van de meest technische onderdelen van de keuzemodule. Door onderwerpen als 
+secure-by-design, secure-by-default, analyse van kwetsbaarheden en hardening te behandelen, werd 
+duidelijk dat softwareweerbaarheid niet alleen gaat om fouten vinden, maar ook om slim ontwerpen en 
+onderhouden. 
+Wat ik hier vooral van heb geleerd, is dat tooling belangrijk is, maar nooit genoeg op zichzelf. Een scan 
+geeft aanwijzingen, maar je moet nog steeds zelf kunnen inschatten wat de echte ernst en context zijn. 
+Daardoor ben ik kritischer gaan kijken naar uitkomsten van securitytools. Bewijs bij dit onderdeel is de 
+PowerPoint met de technische analyse en aanbevelingen. 
+WS2.5 Weerbaar tegen cybercrime 
+Deze workshop voegde voor mij een juridische en maatschappelijke laag toe aan de module. Het liet zien 
+dat cybercrime niet alleen technisch bestreden wordt, maar ook raakt aan wetgeving, opsporing en 
+maatschappelijke schade. Daardoor werd het onderwerp breder dan alleen ‘beveiligen’. 
+Pagina 8 
+Mijn groei zat hier in het beter plaatsen van technische incidenten binnen een juridisch kader. Dat helpt 
+niet alleen voor begrip van het vakgebied, maar ook voor het kunnen uitleggen waarom bepaalde 
+handelingen grenzen hebben. 
+Reflectie op formatieve toets WS2 
+De table-top reflectie vond ik heel waardevol en leuk, omdat het mij liet nadenken over keuzes onder 
+tijdsdruk. In een crisissituatie is er vaak geen perfecte oplossing. Je moet dan afwegen wat het minst 
+schadelijk is, welke belangen zwaarder wegen en welke gevolgen je kunt accepteren. 
+Juist dat spanningsveld heeft mijn denken verdiept. Ik merkte dat continuïteit, ethiek en risico niet altijd 
+netjes op één lijn liggen. Daardoor ben ik genuanceerder gaan kijken naar incidentrespons en 
+besluitvorming. We hadden volgens mij ervoor gekozen om deels te betalen en deels de data verloren te 
+laten gaan. 
+De challenge van module 2 dwong mij om continuïteit en verbetermaatregelen niet los van elkaar te 
+zien. Het ging niet alleen om een plan op papier, maar ook om de vraag hoe een organisatie daarna 
+structureel sterker kan worden. 
+Dat maakte deze challenge voor mij een goed voorbeeld van groei binnen de keuzemodule. Ik leerde hier 
+beter om technische en organisatorische verbeteringen met elkaar te verbinden. Bewijs bij dit onderdeel 
+is het BCP en het technische en organisatorische verbetervoorstel. 
+Module 3, Mens en techniek 
+Module 3 maakte de keuzemodule voor mij het meest complex. Hier werd duidelijk dat cybersecurity 
+niet alleen draait om systemen, maar ook om gedrag, misleiding, besluitvorming en maatschappelijke 
+impact. Juist doordat de mensfactor centraal kwam te staan, moest ik kritischer nadenken over ethiek, 
+communicatie en verantwoord handelen. 
+WS NCSC, APT-actoranalyse 
+In dit onderdeel leerde ik dreigingsinformatie beter lezen en vertalen naar betekenis voor organisaties. 
+Door te kijken naar APT-actoren en dreigingsinformatie werd duidelijk dat een aanval niet zomaar uit het 
+niets komt, maar vaak past binnen een bredere strategie of motief. 
+Wat ik hier vooral van heb geleerd, is dat dreigingsinformatie pas waarde krijgt als je deze kunt koppelen 
+aan eigen kwetsbaarheden en afhankelijkheden. Dat hielp mij om meer contextgedreven naar aanvallers 
+te kijken in plaats van alleen naar technieken. 
+ 
+ 
+WS3.2 Crisismanagement 
+Deze workshop ging voor mij minder over het perfecte antwoord en meer over gedrag in een 
+crisissituatie. Het analyseren van casussen en key behaviour components liet zien dat leiderschap onder 
+druk vraagt om communicatie, rolvastheid en het kunnen bijsturen wanneer de situatie verandert. 
+Mijn groei zat hier in het besef dat goed crisismanagement niet alleen technisch of procedureel is. Ook 
+menselijk gedrag, samenwerking en vertrouwen bepalen sterk hoe een incident verloopt.  
+Pagina 9 
+WS3.3 Gesprekspartner zijn 
+Dit onderdeel vond ik sterk, omdat ik hier merkte dat cybersecurity ook vraagt om kunnen adviseren. Je 
+moet beleid niet alleen begrijpen, maar ook kunnen vertalen naar management, samenwerking en 
+dagelijkse praktijk. Dat vraagt een andere houding dan alleen analyseren. 
+Wat ik hier vooral heb geleerd, is hoe belangrijk taal en doelgroep zijn. Een goed securityadvies is pas 
+bruikbaar als het begrijpelijk is voor de mensen die ermee moeten werken. 
+WS3.4 Cyber Kill Chain, Reconnaissance 
+Dit onderdeel vroeg om scherpte, juist omdat het onderwerp gevoelig is. Voor mij lag de waarde hier 
+niet in het aanvallende perspectief zelf, maar in het beter leren herkennen van kroonjuwelen, zichtbare 
+kwetsbaarheden en informatie die een organisatie onbedoeld prijsgeeft. 
+Daardoor ben ik meer gaan zien hoe belangrijk preventie en bewustwording zijn. Je kunt pas iets 
+beschermen als je weet wat zichtbaar is en waarom dat relevant is. In deze herziene portfolio-uitwerking 
+houd ik dit onderdeel daarom bewust defensief en ethisch. 
+WS Security & AI 
+Dit onderdeel liet mij zien hoe snel AI de menselijke factor kan versterken of misbruiken. Voor mij zat de 
+belangrijkste les niet in het genereren van overtuigende content, maar in het herkennen van de risico’s: 
+schaalbaarheid, geloofwaardigheid en de kans dat mensen sneller misleid worden. 
+Wat ik hier vooral van heb geleerd, is dat technische filters alleen niet genoeg zijn. Organisaties hebben 
+ook duidelijke processen, awareness en verificatie nodig om weerbaar te blijven.  
+WS3.5 Cyber Kill Chain, Weaponization 
+Ook dit onderdeel vraagt om een voorzichtige en verantwoorde beschrijving. In mijn portfolio zie ik de 
+waarde vooral in het kunnen redeneren vanuit risico’s en aanvalspaden, zodat je beter begrijpt waar een 
+organisatie kwetsbaar is en welke verdediging daartegen nodig is. 
+Mijn ontwikkeling zit hier in het combineren van technische kennis met ethische grenzen. Niet alles wat 
+je kunt analyseren, moet je ook operationeel uitwerken. Dat bewustzijn vind ik belangrijk voor 
+professioneel handelen.  
+ 
+ 
+ 
+ 
+WS3.6 Forensics 
+Forensics maakte voor mij duidelijk dat incidentrespons niet stopt bij detectie of herstel. Het veiligstellen 
+van systemen, zorgvuldig omgaan met sporen en begrijpen wat er is gebeurd, zijn minstens zo belangrijk. 
+Dat geeft ook richting aan herstel en eventuele vervolgstappen. 
+Wat ik hier heb geleerd, is dat nauwkeurigheid en discipline cruciaal zijn. In forensics gaat het niet alleen 
+om techniek, maar ook om zorgvuldigheid en volgorde. Bewijs bij dit onderdeel is de voorbereiding op de 
+politiecasus. 
+Pagina 10 
+Reflectie op formatieve toets WS3 
+De politiecasus en de reflectie daarop maakten deze module voor mij extra concreet. Ik merkte hier dat 
+cybersecurity niet losstaat van opsporing, bewijs en maatschappelijke gevolgen. Dat maakte het 
+onderwerp serieuzer en realistischer. 
+Voor mijn ontwikkeling was dit belangrijk, omdat ik hierdoor scherper ben gaan nadenken over 
+verantwoordelijkheid. Technische kennis is waardevol, maar hoe je ermee omgaat en hoe zorgvuldig je 
+handelt is minstens zo belangrijk. 
+Ik vond dit ook wel een leuke challenge, wij werden uiteindelijk #4 in de hackathon en vond dat wij het 
+best goed hadden gedaan. 
+De challenge in deze module vraagt om toepassing op echte of realistische cases. Daardoor wordt 
+zichtbaar of je kennis ook buiten de losse opdrachten standhoudt. Voor mij is dit vooral het punt waarop 
+techniek, analyse, mensfactor en advies bij elkaar komen. 
+Terugkijkend laat dit onderdeel zien dat ik binnen de keuzemodule breder ben gaan denken. Ik kijk niet 
+meer alleen naar systemen, maar ook naar gedrag, context en de gevolgen van keuzes. Bewijs bij dit 
+onderdeel is het verslag of de quickscan op een concrete casus. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Eindreflectie en conclusie 
+Als ik terugkijk op deze keuzemodule, zie ik vooral een ontwikkeling van technisch denken naar breder, 
+verantwoordelijk en contextbewust denken. Aan het begin keek ik vooral naar kwetsbaarheden, 
+aanvallen en maatregelen. Door de opdrachten ben ik steeds beter gaan begrijpen dat cybersecurity ook 
+gaat over governance, continuïteit, communicatie, wetgeving en menselijk gedrag. 
+Wat voor mij het sterkst uit deze module naar voren komt, is de samenhang tussen de onderdelen. In 
+module 1 leerde ik risico’s en dreigingen analyseren. In module 2 leerde ik hoe een organisatie zich 
+daarop voorbereidt en hoe herstel en weerbaarheid georganiseerd worden. In module 3 kwam daar de 
+menselijke kant bij, inclusief ethiek, beïnvloeding en besluitvorming onder druk. Juist die opbouw maakt 
+dat ik nu veel vollediger naar cybersecurity kijk dan aan het begin van de module. 
+Pagina 11 
+Ik vind dat dit portfolio vooral sterk is in de onderdelen waar analyse en reflectie samenkomen. De 
+governance-opdracht, het Business Continuity Plan, de risicoanalyse en de onderdelen rond 
+crisismanagement laten voor mij goed zien dat ik niet alleen kennis kan reproduceren, maar ook 
+verbanden kan leggen en keuzes kan onderbouwen. Tegelijk zie ik ook een leerpunt: niet elk onderdeel 
+had evenveel hard bewijs of dezelfde diepgang. Dat heeft mij juist geleerd om eerlijker te zijn over 
+aannames, brongebruik en de grenzen van wat je kunt claimen. 
+Mijn belangrijkste opbrengst uit de keuzemodule is daarom niet één losse techniek of methode, maar 
+een andere manier van kijken. Ik ben cybersecurity minder gaan zien als alleen verdedigen tegen 
+aanvallen, en meer als het organiseren van veilige, verantwoorde en veerkrachtige keuzes binnen een 
+organisatie. Dat is voor mij ook de kern van deze portfolio-uitwerking en de reden waarom ik vind dat 
+mijn groei tijdens de keuzemodule zichtbaar is. 
+ 

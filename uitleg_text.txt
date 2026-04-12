@@ -1,0 +1,132 @@
+Module 3 – Mens en Techniek
+Workshop 7: Operation Game Play
+KEUZEMODULE CYBERSECURITY 
+FUNDAMENTALS
+Je begrijpt hoe hackers te werk gaan en welke 
+tools en technieken hierbij gebruikt worden. Ook 
+wordt je duidelijk welke rol de mens speelt 
+binnen cybersecurity. Het is bekend dat de mens 
+vaak om de tuin wordt geleid met allerlei social
+engineerings tactieken. Je krijgt inzicht op het 
+antwoord op de vraag of de mens inderdaad de 
+zwakste schakel is.
+LEERUITKOMST MODULE 
+Overzicht
+CYBERSECURITY FUNDAMENTALS
+Week 7: Mens en techniek
+•
+Gastcollege (NCSC)
+•
+Workshop 2: Crisismanagement
+•
+Workshop 3: Gesprekspartner zijn
+•
+Workshop 4: Cyber Kill Chain: Reconnaissance
+Week 8: Cyber Kill Chain
+•
+Workshop Cybersecurity en AI (gastcollege Rhesa Baar, Microsoft)
+•
+Workshop 5: Cyber Kill Chain: Weaponization
+•
+Workshop 6: Forensics
+Week 9: Mens en techniek
+•
+Challenge: Operatie GamePlay (WS 7)
+Evaluatie keuzemodule
+CYBERSECURITY FUNDAMENTALS
+https://forms.cloud.microsoft/e/bpTL0GfYaS
+5
+• De keuzemodule wordt afgesloten met een criterium gericht 
+interview. In dit interview wordt getoetst of de student de 
+leeruitkomst heeft behaald. 
+• De student bereidt dit interview voor door middel van zijn 
+opgebouwde portfolio. 
+• Dit portfolio bestaat uit alle workshopopdrachten, extra 
+aantekeningen, challenges, formatieve toetsmomenten, 
+verkregen feedback en reflecties. 
+• Een volledig portfolio met alle opdrachten is voorwaardelijk 
+om deel te kunnen nemen aan het criterium gericht interview.
+• Het interview wordt beoordeelt middels een rubric.
+• Planning komt later vandaag online
+• (maandag 13 april 09:00 – 18:00 / dinsdag 14 april 10:00 –
+18:00)
+Criterium Gericht Interview
+AFSLUITING PERIODE 2.3
+6
+Het CGI duurt 25 minuten:
+• Presentatie (10 min.)
+• Interview (15 min.)
+Presentatie 10 minuten / 5-10 sheets:
+• Herhaal niet wat wij hebben verteld!
+• Laat zien wat jij hebt geleerd en aan hebt gewerkt - gebruik de 
+CyBoK als mindmap
+• Reflecteer op dat je de leeruitkomst hebt behaald en laat hier 
+ook de leeruitkomsten van de modulen naar voren komen.
+CRITERIUM GERICHT INTERVIEW
+7
+Voorwaarde:
+• Het portfolio wordt op basis van een checklist gecontroleerd of 
+dit voldoende is om deel te nemen aan het CGI.
+• Inleveren portfolio vrijdag 12:00 (‘s-middags dus!)
+Interview:
+• Examinatoren stellen 
+• verdiepende vragen op jouw presentatie én
+• algemene inhoudelijk vragen van de modules.
+• Je kan het zien als de verdediging bij het afstuderen.
+• Resultaat achteraf bekendgemaakt
+CRITERIUM GERICHT INTERVIEW
+8
+• Module 1: Cybersecurity
+• Hoe ziet volgens jou de wereld van cybercrime eruit?
+• Op welke manier richt je de cybersecurity-governance in bij een organisatie?
+• Weet jij iets van het MAPGOOD-model?
+• Welke risico-assessment standaarden ken je?
+• Module 2: Weerbaarheid
+• Leg uit waarom een organisatie aan BCM moet doen?
+• Wat is secure software development?
+• Wanneer kunnen we zeggen dat software veilig is?
+• Op welke manier kan je de weerbaarheid van software verhogen?
+• Module 3: Mens & Techniek
+• Wat is en waarvoor gebruiken we de cyber kill chain?
+• Hoe werkt het darkweb?
+• Kan je iets vertellen over cybersecurity en AI?
+• Wat betekent weaponization?
+VOORBEELDVRAGEN
+9
+VOORBEELD MINDMAP (
+CYBOK
+)
+CYBOK
+10
+9:00 – 11:00
+Gastcollege DRR Zeeland / West-Brabant
+10:45 – 12:30
+Casus (deel 1)
+12:30 – 13:00
+Lunch
+13:00 – 16:00 
+Casus (deel 2)
+16:00 – 17:00
+Terugkoppeling casus en afronding (Lokaal: LD112)
+(*note: concept, praktijk wat iets anders verlopen ☺)
+AGENDA
+11
+9:00 – 10:30
+Gastcollege DRR Zeeland / West-Brabant
+10:30 – 10:45 
+Pauze
+10:45 – 12:30
+Casus (deel 1)
+12:30 – 13:00
+Lunch
+13:00 – 15:00 
+Casus (deel 2)
+15:00 – 16:00
+Terugkoppeling casus en afronding (Lokaal: LD112)
+AGENDA
+12
+Lokalen:
+• LD027, LD102, LD104, LD327, LD329, LD332
+• Xplora, open ruimtes
+Operations lokaal:  LD103
+LOKALEN
