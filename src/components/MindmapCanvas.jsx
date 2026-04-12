@@ -1,342 +1,331 @@
-import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
+import { useState, useCallback, useEffect, useMemo } from 'react';
+import {
+  ReactFlow,
+  useNodesState,
+  useEdgesState,
+  Handle,
+  Position,
+  Background,
+  ReactFlowProvider,
+  useReactFlow,
+  getBezierPath,
+  BaseEdge
+} from '@xyflow/react';
+import '@xyflow/react/dist/style.css';
 import { MODULES, TOPICS } from '../data';
 import './MindmapCanvas.css';
 
-// --- Layout constants ---
-const MODULE_RADIUS = 320;
-const TOPIC_RADIUS = 220;
-const MODULE_ANGLES = [-90, 30, 150]; // degrees
-const TOPIC_SPREAD_DEG = 28;
+// ---- Custom Edges ----
 
-function computeBaseLayout(cw, ch) {
-  const cx = cw / 2, cy = ch / 2;
-  const pos = {};
-  pos.center = { x: cx, y: cy };
-
-  MODULES.forEach((mod, mi) => {
-    const aRad = (MODULE_ANGLES[mi] * Math.PI) / 180;
-    const mx = cx + Math.cos(aRad) * MODULE_RADIUS;
-    const my = cy + Math.sin(aRad) * MODULE_RADIUS;
-    pos[`module-${mi}`] = { x: mx, y: my };
-
-    const topics = TOPICS.filter(t => t.moduleIndex === mi);
-    topics.forEach((topic, ti) => {
-      const offset = (ti - (topics.length - 1) / 2) * TOPIC_SPREAD_DEG;
-      const tRad = ((MODULE_ANGLES[mi] + offset) * Math.PI) / 180;
-      pos[`topic-${topic.id}`] = {
-        x: mx + Math.cos(tRad) * TOPIC_RADIUS,
-        y: my + Math.sin(tRad) * TOPIC_RADIUS,
-      };
-    });
-  });
-  return pos;
+function BezierCrossEdge({ id, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, style, markerEnd }) {
+  const [edgePath] = getBezierPath({ sourceX, sourceY, sourcePosition, targetX, targetY, targetPosition });
+  return <BaseEdge id={id} path={edgePath} style={style} markerEnd={markerEnd} />;
 }
 
-export default function MindmapCanvas({ selectedModule, selectedTopic, activeCybok, onSelectModule, onSelectTopic, onGoHome }) {
-  const containerRef = useRef(null);
-  const canvasRef = useRef(null);
-  const [size, setSize] = useState({ w: 1400, h: 900 });
+const edgeTypes = {
+  bezierCross: BezierCrossEdge,
+};
 
-  // Camera state
-  const [cam, setCam] = useState({ x: 0, y: 0, z: 0.6 });
-  const camRef = useRef(cam);
-  camRef.current = cam;
+// ---- Custom Nodes ----
 
-  // Drag offsets that persist per-node during session
-  const [offsets, setOffsets] = useState({});
-
-  // Refs for drag handling (avoid stale closures)
-  const panRef = useRef(null);       // map panning
-  const ndRef = useRef(null);        // node dragging
-  const clickedRef = useRef(false);  // did user click or drag?
-
-  // ---- Resize ----
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-    const obs = new ResizeObserver(([e]) => {
-      setSize({ w: e.contentRect.width, h: e.contentRect.height });
-    });
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-
-  // ---- Positions ----
-  const basePos = useMemo(() => computeBaseLayout(size.w, size.h), [size.w, size.h]);
-  const positions = useMemo(() => {
-    const p = {};
-    for (const [k, v] of Object.entries(basePos)) {
-      const o = offsets[k];
-      p[k] = o ? { x: v.x + o.dx, y: v.y + o.dy } : { ...v };
-    }
-    return p;
-  }, [basePos, offsets]);
-
-  // ---- Camera auto-focus ----
-  useEffect(() => {
-    if (selectedModule !== null) {
-      const p = positions[`module-${selectedModule}`];
-      if (!p) return;
-      const z = 1.15;
-      setCam({ x: (size.w / 2 - p.x) * z, y: (size.h / 2 - p.y) * z, z });
-    } else {
-      setCam({ x: 0, y: 0, z: 0.6 });
-    }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedModule, size.w, size.h]);
-
-  // ---- Draw canvas lines ----
-  useEffect(() => {
-    const cvs = canvasRef.current;
-    if (!cvs) return;
-    const dpr = window.devicePixelRatio || 1;
-    cvs.width = size.w * dpr;
-    cvs.height = size.h * dpr;
-    cvs.style.width = `${size.w}px`;
-    cvs.style.height = `${size.h}px`;
-    const ctx = cvs.getContext('2d');
-    ctx.scale(dpr, dpr);
-    ctx.clearRect(0, 0, size.w, size.h);
-
-    // Module lines
-    MODULES.forEach((mod, mi) => {
-      const a = positions.center, b = positions[`module-${mi}`];
-      if (a && b) glowLine(ctx, a, b, mod.color, 2.8, 0.4);
-      TOPICS.filter(t => t.moduleIndex === mi).forEach(t => {
-        const tp = positions[`topic-${t.id}`];
-        if (b && tp) glowLine(ctx, b, tp, mod.color, 1.4, 0.2);
-      });
-    });
-
-    // Cross-connections
-    if (selectedTopic) {
-      const t = TOPICS.find(x => x.id === selectedTopic);
-      t?.verbindingen?.forEach(cId => {
-        const a = positions[`topic-${t.id}`], b = positions[`topic-${cId}`];
-        if (a && b) glowLine(ctx, a, b, '#e966ff', 1.6, 0.35);
-      });
-    }
-  }, [positions, size, selectedTopic]);
-
-  // ---- Pan / node drag handlers ----
-  const onPointerDown = useCallback((e) => {
-    const nodeEl = e.target.closest('.mn');
-    if (nodeEl) {
-      // Start possible node drag
-      const key = nodeEl.dataset.k;
-      const p = positions[key];
-      if (!p) return;
-      ndRef.current = {
-        key, el: nodeEl,
-        sx: e.clientX, sy: e.clientY,
-        ox: p.x, oy: p.y,
-        dx: 0, dy: 0, moved: false,
-      };
-      clickedRef.current = false;
-      e.preventDefault();
-      return;
-    }
-    // Map pan
-    panRef.current = {
-      sx: e.clientX, sy: e.clientY,
-      cx: camRef.current.x, cy: camRef.current.y,
-    };
-  }, [positions]);
-
-  useEffect(() => {
-    const onMove = (e) => {
-      if (ndRef.current) {
-        const d = ndRef.current;
-        const z = camRef.current.z;
-        d.dx = (e.clientX - d.sx) / z;
-        d.dy = (e.clientY - d.sy) / z;
-        if (Math.abs(d.dx) > 4 || Math.abs(d.dy) > 4) d.moved = true;
-        if (d.moved) {
-          d.el.style.left = `${d.ox + d.dx}px`;
-          d.el.style.top = `${d.oy + d.dy}px`;
-          d.el.classList.add('dragging');
-        }
-      }
-      if (panRef.current) {
-        const p = panRef.current;
-        setCam(c => ({ ...c, x: p.cx + (e.clientX - p.sx), y: p.cy + (e.clientY - p.sy) }));
-      }
-    };
-    const onUp = () => {
-      if (ndRef.current) {
-        const d = ndRef.current;
-        d.el.classList.remove('dragging');
-        if (d.moved) {
-          setOffsets(prev => ({
-            ...prev,
-            [d.key]: {
-              dx: (prev[d.key]?.dx || 0) + d.dx,
-              dy: (prev[d.key]?.dy || 0) + d.dy,
-            },
-          }));
-        } else {
-          clickedRef.current = true;
-        }
-        ndRef.current = null;
-      }
-      panRef.current = null;
-    };
-    window.addEventListener('pointermove', onMove);
-    window.addEventListener('pointerup', onUp);
-    return () => { window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp); };
-  }, []);
-
-  // Wheel zoom
-  const onWheel = useCallback((e) => {
-    e.preventDefault();
-    const d = e.deltaY > 0 ? -0.06 : 0.06;
-    setCam(c => ({ ...c, z: Math.min(2.5, Math.max(0.2, c.z + d)) }));
-  }, []);
-
-  // Double-click reset
-  const onDblClick = useCallback((e) => {
-    if (e.target.closest('.mn')) return;
-    setCam({ x: 0, y: 0, z: 0.6 });
-    onGoHome();
-  }, [onGoHome]);
-
-  // Node click handler (only fires when NOT dragged)
-  const handleNodeClick = useCallback((key) => {
-    if (!clickedRef.current) return;
-    clickedRef.current = false;
-    if (key === 'center') { onGoHome(); return; }
-    if (key.startsWith('module-')) { onSelectModule(parseInt(key.split('-')[1])); return; }
-    if (key.startsWith('topic-')) { onSelectTopic(key.replace('topic-', '')); return; }
-  }, [onGoHome, onSelectModule, onSelectTopic]);
-
-  // Node visibility
-  const nodeClass = useCallback((type, mi, tid) => {
-    if (activeCybok) {
-      if (type === 'topic') {
-        const t = TOPICS.find(x => x.id === tid);
-        return t?.cybokAreas.includes(activeCybok) ? '' : 'dimmed';
-      }
-      return '';
-    }
-    if (selectedModule !== null) {
-      if (type === 'center') return '';
-      if (type === 'module') return mi === selectedModule ? '' : 'dimmed';
-      if (type === 'topic') {
-        const t = TOPICS.find(x => x.id === tid);
-        return t?.moduleIndex === selectedModule ? '' : 'dimmed';
-      }
-    }
-    return '';
-  }, [selectedModule, activeCybok]);
-
-  const tf = `translate(${cam.x}px,${cam.y}px) scale(${cam.z})`;
-
+function CenterNode({ data }) {
   return (
-    <div ref={containerRef} className="mm-wrap" onPointerDown={onPointerDown} onWheel={onWheel} onDoubleClick={onDblClick}>
-      <canvas ref={canvasRef} className="mm-cvs" style={{ transform: tf }} />
-      <div className="mm-layer" style={{ transform: tf }}>
-
-        {/* Center */}
-        <Node k="center" pos={positions.center} cls={`mn-center ${nodeClass('center')}`}
-          delay={0} onClick={handleNodeClick}>
-          <div className="mn-center-inner">
-            <div className="mn-center-title">Keuzemodule<br/>Cybersecurity</div>
-            <div className="mn-center-sub">CyBOK · CGI</div>
-          </div>
-        </Node>
-
-        {/* Modules */}
-        {MODULES.map((mod, mi) => (
-          <Node key={mod.id} k={`module-${mi}`} pos={positions[`module-${mi}`]}
-            cls={`mn-mod ${nodeClass('module', mi)} ${selectedModule === mi ? 'focal' : ''}`}
-            delay={(mi + 1) * 50} color={mod.color} onClick={handleNodeClick}>
-            <div className="mn-mod-inner" style={{ '--c': mod.color }}>
-              <span className="mn-mod-num">Module {mod.number}</span>
-              <span className="mn-mod-name">{mod.title}</span>
-            </div>
-          </Node>
-        ))}
-
-        {/* Topics */}
-        {TOPICS.map((t, ti) => {
-          const mod = MODULES[t.moduleIndex];
-          const pk = `topic-${t.id}`;
-          return (
-            <Node key={t.id} k={pk} pos={positions[pk]}
-              cls={`mn-topic ${nodeClass('topic', null, t.id)} ${selectedTopic === t.id ? 'selected' : ''} ${t.voorbeeldvraag ? 'has-q' : ''}`}
-              delay={(ti + 4) * 35} color={mod.color} onClick={handleNodeClick}>
-              <div className="mn-topic-inner" style={{ '--c': mod.color }}>
-                <span className="mn-topic-dot" />
-                <span className="mn-topic-text">{t.label}</span>
-                {t.voorbeeldvraag && <span className="mn-topic-badge">CGI</span>}
-              </div>
-            </Node>
-          );
-        })}
+    <div className={`mn-center ${data.hovered ? 'hov' : ''} ${data.pathActive ? 'path-active' : ''} ${data.dimmed ? 'dimmed' : ''}`}
+      onPointerEnter={() => data.setHovered('center')}
+      onPointerLeave={() => data.setHovered(null)}>
+      <Handle type="source" position={Position.Top} style={{ top: '50%', left: '50%', opacity: 0 }} />
+      <Handle type="target" position={Position.Top} style={{ top: '50%', left: '50%', opacity: 0 }} />
+      <div className="mn-center-body">
+        <div className="mn-center-ring" />
+        <div className="mn-center-title">Keuzemodule<br/>Cybersecurity</div>
+        <div className="mn-center-sub">CyBOK · CGI</div>
       </div>
     </div>
   );
 }
 
-// Simple node wrapper
-function Node({ k, pos, cls, delay, color, onClick, children }) {
-  if (!pos) return null;
+function ModuleNode({ data }) {
+  const isExp = data.isExpanded;
   return (
-    <div
-      className={`mn ${cls}`}
-      data-k={k}
-      style={{
-        left: pos.x, top: pos.y,
-        '--c': color || '#81ecff',
-        animationDelay: `${delay || 0}ms`,
-      }}
-      onClick={() => onClick(k)}
-    >
-      {children}
+    <div className={`mn-mod ${isExp ? 'expanded' : ''} ${data.hovered ? 'hov' : ''} ${data.pathActive ? 'path-active' : ''} ${data.dimmed ? 'dimmed' : ''}`}
+      style={{ '--c': data.color }}
+      onPointerEnter={() => data.setHovered(`m${data.mi}`)}
+      onPointerLeave={() => data.setHovered(null)}
+      onDoubleClick={() => data.onDoubleClick(`m${data.mi}`)}>
+      <Handle type="target" position={Position.Top} style={{ top: '50%', left: '50%', opacity: 0 }} />
+      <Handle type="source" position={Position.Top} style={{ top: '50%', left: '50%', opacity: 0 }} />
+      <div className="mn-mod-body">
+        <div className="mn-mod-ring" />
+        <span className="mn-mod-num">Module {data.number}</span>
+        <span className="mn-mod-name">{data.title}</span>
+        <span className="mn-mod-hint">{isExp ? 'Klik om te sluiten' : `${data.topicCount} onderwerpen`}</span>
+      </div>
     </div>
   );
 }
 
-// Canvas line helper
-function glowLine(ctx, a, b, color, w, alpha) {
-  const dx = b.x - a.x, dy = b.y - a.y;
-  const mx = (a.x + b.x) / 2 - dy * 0.05;
-  const my = (a.y + b.y) / 2 + dx * 0.05;
+function TopicNode({ data }) {
+  const isSel = data.isSelected;
+  const isPulse = data.topic.voorbeeldvraag;
+  return (
+    <div className={`mn-topic ${isSel ? 'selected' : ''} ${data.hovered ? 'hov' : ''} ${data.pathActive ? 'path-active' : ''} ${data.dimmed ? 'dimmed' : ''} ${isPulse ? 'cgi-pulse' : ''}`}
+      style={{ '--c': data.color }}
+      onPointerEnter={() => data.setHovered(`t-${data.topic.id}`)}
+      onPointerLeave={() => data.setHovered(null)}>
+      <Handle type="target" position={Position.Top} style={{ top: '50%', left: '50%', opacity: 0 }} />
+      <Handle type="source" position={Position.Top} style={{ top: '50%', left: '50%', opacity: 0 }} />
+      <div className="mn-topic-body">
+        <span className="mn-topic-dot" />
+        <span className="mn-topic-label">{data.topic.label}</span>
+        {isPulse && <span className="mn-topic-cgi">CGI</span>}
+      </div>
+    </div>
+  );
+}
 
-  // Glow
-  ctx.save();
-  ctx.globalAlpha = alpha * 0.2;
-  ctx.strokeStyle = color;
-  ctx.lineWidth = w + 10;
-  ctx.lineCap = 'round';
-  ctx.filter = 'blur(8px)';
-  ctx.beginPath();
-  ctx.moveTo(a.x, a.y);
-  ctx.quadraticCurveTo(mx, my, b.x, b.y);
-  ctx.stroke();
-  ctx.restore();
+const nodeTypes = {
+  center: CenterNode,
+  module: ModuleNode,
+  topic: TopicNode,
+};
 
-  // Main
-  ctx.save();
-  ctx.globalAlpha = alpha;
-  ctx.strokeStyle = color;
-  ctx.lineWidth = w;
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-  ctx.moveTo(a.x, a.y);
-  ctx.quadraticCurveTo(mx, my, b.x, b.y);
-  ctx.stroke();
-  ctx.restore();
+// ---- Layout Generator ----
 
-  // Animated dot
-  const t = ((Date.now() % 3000) / 3000);
-  const px = (1 - t) * (1 - t) * a.x + 2 * (1 - t) * t * mx + t * t * b.x;
-  const py = (1 - t) * (1 - t) * a.y + 2 * (1 - t) * t * my + t * t * b.y;
-  ctx.save();
-  ctx.globalAlpha = alpha * 0.7;
-  ctx.fillStyle = color;
-  ctx.beginPath();
-  ctx.arc(px, py, w + 1, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
+function generateLayout() {
+  const nodes = [];
+  const edges = [];
+  const moduleRadius = 380;
+  const topicRadius = 240;
+  const moduleAngles = [-90, 30, 150];
+  const origin = [0.5, 0.5];
+
+  nodes.push({
+    id: 'center',
+    type: 'center',
+    position: { x: 0, y: 0 },
+    origin,
+    data: {},
+  });
+
+  MODULES.forEach((mod, mi) => {
+    const aRad = (moduleAngles[mi] * Math.PI) / 180;
+    const mx = Math.cos(aRad) * moduleRadius;
+    const my = Math.sin(aRad) * moduleRadius;
+
+    nodes.push({
+      id: `m${mi}`,
+      type: 'module',
+      position: { x: mx, y: my },
+      origin,
+      data: { mi, number: mod.number, title: mod.title, color: mod.color, topicCount: TOPICS.filter(t => t.moduleIndex === mi).length },
+    });
+
+    edges.push({
+      id: `e-center-m${mi}`,
+      source: 'center',
+      target: `m${mi}`,
+      type: 'straight',
+      animated: true,
+      style: { stroke: mod.color, strokeWidth: 3, opacity: 0.5 },
+      zIndex: -1,
+    });
+
+    const topics = TOPICS.filter(t => t.moduleIndex === mi);
+    // Sort just in case order isn't perfect, though data.js is strictly ordered
+    topics.sort((a, b) => a.order - b.order);
+
+    const spreadDeg = 24;
+
+    topics.forEach((topic, ti) => {
+      // Reversing offset to draw clockwise (top-to-bottom reading order)
+      const offset = ((topics.length - 1) / 2 - ti) * spreadDeg;
+      const tRad = ((moduleAngles[mi] + offset) * Math.PI) / 180;
+      const tx = Math.cos(tRad) * topicRadius;
+      const ty = Math.sin(tRad) * topicRadius;
+
+      nodes.push({
+        id: `t-${topic.id}`,
+        type: 'topic',
+        parentId: `m${mi}`,
+        position: { x: tx, y: ty },
+        origin,
+        data: { topic, color: mod.color, mi },
+      });
+
+      edges.push({
+        id: `e-m${mi}-t${topic.id}`,
+        source: `m${mi}`,
+        target: `t-${topic.id}`,
+        type: 'straight',
+        animated: true,
+        style: { stroke: mod.color, strokeWidth: 2, opacity: 0.3 },
+        hidden: true,
+        zIndex: -1,
+      });
+    });
+  });
+
+  return { initialNodes: nodes, initialEdges: edges };
+}
+
+// ==== Flow Engine ====
+function FlowEngine({ selectedModule, selectedTopic, activeCybok, onSelectModule, onSelectTopic, onGoHome }) {
+  const { fitView } = useReactFlow();
+  const [nodes, setNodes, onNodesChange] = useNodesState([]);
+  const [edges, setEdges, onEdgesChange] = useEdgesState([]);
+  const [hoveredNode, setHoveredNode] = useState(null);
+
+  // Initialize
+  useEffect(() => {
+    const { initialNodes, initialEdges } = generateLayout();
+    setNodes(initialNodes);
+    setEdges(initialEdges);
+  }, [setNodes, setEdges]);
+
+  // Focus Mode
+  const handleFocus = useCallback((nodeId) => {
+    fitView({ nodes: [{ id: nodeId }], duration: 800, padding: 0.5, maxZoom: 1.2 });
+  }, [fitView]);
+
+  // Sync state into node and edge data for rendering
+  useEffect(() => {
+    // Determine path tracing targets
+    let activePaths = new Set();
+    if (hoveredNode) {
+      activePaths.add('center');
+      if (hoveredNode.startsWith('m')) {
+        activePaths.add(hoveredNode);
+        activePaths.add(`e-center-${hoveredNode}`);
+        TOPICS.filter(t => t.moduleIndex === parseInt(hoveredNode[1])).forEach(t => {
+          activePaths.add(`t-${t.id}`);
+          activePaths.add(`e-${hoveredNode}-t${t.id}`);
+        });
+      } else if (hoveredNode.startsWith('t-')) {
+        activePaths.add(hoveredNode);
+        const t = TOPICS.find(x => x.id === hoveredNode.slice(2));
+        if (t) {
+          activePaths.add(`m${t.moduleIndex}`);
+          activePaths.add(`e-center-m${t.moduleIndex}`);
+          activePaths.add(`e-m${t.moduleIndex}-t${t.id}`);
+        }
+      }
+    }
+
+    setNodes(nds => nds.map(n => {
+      const isExpanded = selectedModule === n.data.mi;
+      const isPathActive = activePaths.has(n.id);
+      
+      return {
+        ...n,
+        hidden: n.type === 'topic' ? selectedModule !== n.data.mi : false,
+        data: {
+          ...n.data,
+          isExpanded,
+          isSelected: !!(n.type === 'topic' && selectedTopic === n.data.topic.id),
+          hovered: hoveredNode === n.id,
+          setHovered: setHoveredNode,
+          onDoubleClick: handleFocus,
+          pathActive: isPathActive,
+          dimmed: hoveredNode ? !isPathActive : !!(
+            (activeCybok && n.type === 'topic' && !n.data.topic.cybokAreas.includes(activeCybok)) ||
+            (selectedModule !== null && n.type === 'topic' && n.data.topic.moduleIndex !== selectedModule) ||
+            (selectedModule !== null && n.type === 'module' && n.data.mi !== selectedModule)
+          )
+        }
+      };
+    }));
+
+    setEdges(eds => eds.map(e => {
+      let hidden = e.hidden;
+      if (e.id.startsWith('e-m')) {
+        const miStr = e.source.replace('m', '');
+        hidden = parseInt(miStr) !== selectedModule;
+      }
+      
+      const isPathActive = activePaths.has(e.id);
+      const isCross = e.id.startsWith('cross-');
+
+      return {
+        ...e,
+        hidden,
+        animated: isPathActive || isCross,
+        style: {
+          ...e.style,
+          opacity: hoveredNode ? (isPathActive ? 1 : 0.05) : (isCross ? 0.6 : (e.id.startsWith('e-center-') ? 0.5 : 0.3)),
+          strokeWidth: isPathActive ? (e.id.startsWith('e-center-') ? 4 : 3) : (e.id.startsWith('e-center-') ? 3 : 2),
+        }
+      };
+    }));
+
+  }, [selectedModule, selectedTopic, hoveredNode, activeCybok, handleFocus, setNodes, setEdges]);
+
+  // Cross-connections
+  useEffect(() => {
+    setEdges(eds => {
+      const baseEdges = eds.filter(e => !e.id.startsWith('cross-'));
+      if (!selectedTopic) return baseEdges;
+
+      const topic = TOPICS.find(t => t.id === selectedTopic);
+      if (!topic || !topic.verbindingen) return baseEdges;
+
+      const crossEdges = topic.verbindingen.map(targetId => ({
+        id: `cross-${topic.id}-${targetId}`,
+        source: `t-${topic.id}`,
+        target: `t-${targetId}`,
+        type: 'bezierCross',
+        animated: true,
+        style: { stroke: '#e966ff', strokeWidth: 3, opacity: 0.6, filter: 'drop-shadow(0 0 4px #e966ff)' },
+        zIndex: 10, // Bring to front
+      }));
+
+      return [...baseEdges, ...crossEdges];
+    });
+  }, [selectedTopic, setEdges]);
+
+  const onNodeClick = useCallback((event, node) => {
+    if (node.type === 'center') {
+      onGoHome();
+    } else if (node.type === 'module') {
+      if (selectedModule === node.data.mi) onGoHome();
+      else onSelectModule(node.data.mi);
+    } else if (node.type === 'topic') {
+      onSelectTopic(node.data.topic.id);
+    }
+  }, [selectedModule, onGoHome, onSelectModule, onSelectTopic]);
+
+  const onPaneClick = useCallback(() => {
+    fitView({ duration: 800 });
+  }, [fitView]);
+
+  return (
+    <ReactFlow
+      nodes={nodes}
+      edges={edges}
+      onNodesChange={onNodesChange}
+      onEdgesChange={onEdgesChange}
+      onNodeClick={onNodeClick}
+      onPaneClick={onPaneClick}
+      nodeTypes={nodeTypes}
+      edgeTypes={edgeTypes}
+      fitView
+      fitViewOptions={{ padding: 0.5, maxZoom: 1 }}
+      minZoom={0.1}
+      maxZoom={2}
+      proOptions={{ hideAttribution: true }}
+      nodesDraggable={true}
+      nodesConnectable={false}
+    >
+      <Background gap={40} size={2} color="rgba(129,236,255,0.05)" />
+    </ReactFlow>
+  );
+}
+
+export default function MindmapCanvas(props) {
+  return (
+    <div className="mm-wrap">
+      <ReactFlowProvider>
+        <FlowEngine {...props} />
+      </ReactFlowProvider>
+    </div>
+  );
 }

@@ -1,136 +1,193 @@
+/* ============ MINDMAP CANVAS (REACT FLOW) ============ */
+
 .mm-wrap {
-  flex: 1; position: relative; overflow: hidden;
-  cursor: grab; user-select: none; touch-action: none;
-}
-.mm-wrap:active { cursor: grabbing; }
-
-.mm-cvs, .mm-layer {
-  position: absolute; inset: 0;
-  transform-origin: center center;
-  transition: transform 0.5s var(--ease-out-expo);
-}
-.mm-cvs { pointer-events: none; }
-.mm-layer { pointer-events: none; }
-
-/* ---- Node base ---- */
-.mn {
-  position: absolute; pointer-events: all;
-  transform: translate(-50%, -50%);
-  animation: nodeAppear 0.55s var(--ease-spring) both;
-  transition: opacity 0.35s ease, filter 0.35s ease;
-  cursor: grab; z-index: 2;
-}
-.mn:active { cursor: grabbing; }
-.mn.dragging { z-index: 100; cursor: grabbing; transition: none !important; }
-.mn.dimmed { opacity: 0.07; filter: blur(2px); pointer-events: none; }
-
-@keyframes nodeAppear {
-  from { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
-  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  flex: 1; position: relative; height: 100%; width: 100%;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 50%, rgba(129,236,255,0.015) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 80% at 30% 60%, rgba(69,254,201,0.01) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 70% 40%, rgba(233,102,255,0.01) 0%, transparent 60%);
 }
 
-/* ---- Center node ---- */
-.mn-center-inner {
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 30px 48px; min-width: 270px; text-align: center;
-  background: rgba(14,18,30,0.8); backdrop-filter: blur(24px);
-  border-radius: var(--radius-xl);
-  border: 1.5px solid rgba(129,236,255,0.12);
-  box-shadow: 0 0 60px rgba(129,236,255,0.06), 0 0 120px rgba(69,254,201,0.03);
-  transition: transform 0.35s var(--ease-spring), border-color 0.3s, box-shadow 0.3s;
-  animation: breathe 5s ease-in-out infinite;
+/* React Flow custom edge styles */
+.react-flow__edge-path {
+  filter: drop-shadow(0 0 4px rgba(129, 236, 255, 0.4));
 }
-@keyframes breathe {
-  0%, 100% { box-shadow: 0 0 60px rgba(129,236,255,0.06), 0 0 120px rgba(69,254,201,0.03); }
-  50%      { box-shadow: 0 0 80px rgba(129,236,255,0.12), 0 0 150px rgba(69,254,201,0.06); }
+
+/* Base custom node resets */
+.react-flow__node {
+  width: auto;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  transition: z-index 0.2s;
 }
-.mn-center:hover .mn-center-inner {
-  transform: scale(1.06);
+.react-flow__node.selectable:hover { box-shadow: none; z-index: 1000 !important; }
+.react-flow__node.selected { box-shadow: none !important; z-index: 1001 !important; }
+
+/* ========== COMMON STATES ========== */
+.dimmed { opacity: 0.3; pointer-events: none; }
+.dimmed * { pointer-events: none; }
+
+/* ========== CENTER NODE ========== */
+.mn-center-body {
+  position: relative;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 32px 50px; min-width: 280px;
+  text-align: center;
+  background: rgba(12,16,28,0.85);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  border: 1.5px solid rgba(129,236,255,0.1);
+  transition: transform 0.3s var(--ease-spring), border-color 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+.mn-center-ring {
+  position: absolute; inset: -4px;
+  border-radius: 28px; pointer-events: none;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(135deg, rgba(129,236,255,0.15), rgba(69,254,201,0.1), rgba(233,102,255,0.1)) border-box;
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+.mn-center.hov .mn-center-body {
+  transform: scale(1.05);
   border-color: rgba(129,236,255,0.3);
+  box-shadow: 0 0 60px rgba(129,236,255,0.08);
 }
-.mn.dragging .mn-center-inner {
-  box-shadow: 0 0 40px rgba(129,236,255,0.25) !important;
-}
-.mn-center-title {
-  font-family: var(--font-display); font-size: 24px; font-weight: 700;
-  line-height: 1.25; letter-spacing: -0.02em;
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-}
-.mn-center-sub { font-size: 13px; color: var(--on-surface-variant); margin-top: 8px; letter-spacing: 0.05em; }
+.mn-center.hov .mn-center-ring { opacity: 1; }
 
-/* ---- Module node ---- */
-.mn-mod-inner {
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 18px 32px; min-width: 200px; text-align: center;
-  background: rgba(14,18,30,0.72); backdrop-filter: blur(16px);
-  border-radius: var(--radius-lg);
-  border: 1.5px solid color-mix(in srgb, var(--c) 18%, transparent);
-  box-shadow: 0 0 35px color-mix(in srgb, var(--c) 8%, transparent);
-  transition: transform 0.35s var(--ease-spring), box-shadow 0.35s;
+.mn-center-title {
+  font-family: var(--font-display);
+  font-size: 24px; font-weight: 700;
+  line-height: 1.2; letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
-.mn-mod:hover .mn-mod-inner {
-  transform: scale(1.08);
-  box-shadow: 0 0 55px color-mix(in srgb, var(--c) 18%, transparent);
+.mn-center-sub {
+  font-size: 13px; color: var(--on-surface-variant);
+  margin-top: 10px; letter-spacing: 0.06em;
+  text-transform: uppercase; font-weight: 500;
 }
-.mn-mod.focal .mn-mod-inner {
+
+/* ========== MODULE NODE ========== */
+.mn-mod-body {
+  position: relative;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 20px 34px; min-width: 210px;
+  text-align: center;
+  background: rgba(12,16,28,0.78);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  border: 1.5px solid color-mix(in srgb, var(--c) 14%, transparent);
+  transition: transform 0.3s var(--ease-spring), border-color 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+.mn-mod-ring {
+  position: absolute; inset: -3px;
+  border-radius: 23px; pointer-events: none;
+  border: 2px solid color-mix(in srgb, var(--c) 8%, transparent);
+  opacity: 0;
+  transition: opacity 0.3s, border-color 0.3s;
+}
+.mn-mod.hov .mn-mod-body {
+  transform: scale(1.06);
+  border-color: color-mix(in srgb, var(--c) 30%, transparent);
+  box-shadow: 0 0 45px color-mix(in srgb, var(--c) 12%, transparent);
+}
+.mn-mod.hov .mn-mod-ring { opacity: 1; border-color: color-mix(in srgb, var(--c) 18%, transparent); }
+.mn-mod.expanded .mn-mod-body {
   border-color: color-mix(in srgb, var(--c) 35%, transparent);
-  box-shadow: 0 0 60px color-mix(in srgb, var(--c) 20%, transparent);
+  box-shadow: 0 0 55px color-mix(in srgb, var(--c) 14%, transparent);
 }
-.mn.dragging .mn-mod-inner {
-  box-shadow: 0 0 50px color-mix(in srgb, var(--c) 30%, transparent) !important;
-}
+.mn-mod.expanded .mn-mod-ring { opacity: 1; border-color: color-mix(in srgb, var(--c) 25%, transparent); }
+
 .mn-mod-num {
-  font-family: var(--font-display); font-size: 11px; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 0.1em;
-  color: var(--c); opacity: 0.7;
+  font-family: var(--font-display);
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--c); opacity: 0.65;
 }
 .mn-mod-name {
-  font-family: var(--font-display); font-size: 18px; font-weight: 600;
-  color: var(--c); margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 18px; font-weight: 600;
+  color: var(--c); margin-top: 5px;
+}
+.mn-mod-hint {
+  font-size: 11px; color: var(--on-surface-variant);
+  margin-top: 8px; opacity: 0;
+  transition: opacity 0.3s;
+}
+.mn-mod.hov .mn-mod-hint,
+.mn-mod.expanded .mn-mod-hint { opacity: 0.7; }
+
+/* ========== TOPIC NODE ========== */
+.mn-topic-body {
+  position: relative;
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 22px;
+  background: rgba(12,16,28,0.85);
+  backdrop-filter: blur(8px);
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--c) 8%, transparent);
+  white-space: nowrap;
+  transition: transform 0.25s var(--ease-spring), background 0.3s, box-shadow 0.3s, border-color 0.3s;
+  cursor: pointer;
+}
+.mn-topic.hov .mn-topic-body {
+  transform: scale(1.05);
+  background: rgba(18,24,38,0.92);
+  border-color: color-mix(in srgb, var(--c) 25%, transparent);
+  box-shadow: 0 0 25px color-mix(in srgb, var(--c) 12%, transparent);
+}
+.mn-topic.selected .mn-topic-body,
+.mn-topic.path-active .mn-topic-body {
+  border-color: color-mix(in srgb, var(--c) 40%, transparent);
+  box-shadow: 0 0 35px color-mix(in srgb, var(--c) 20%, transparent);
+  background: rgba(18,24,38,0.98);
 }
 
-/* ---- Topic node ---- */
-.mn-topic-inner {
-  display: flex; align-items: center; gap: 10px;
-  padding: 10px 20px;
-  background: rgba(14,18,30,0.6); backdrop-filter: blur(10px);
-  border-radius: var(--radius-md);
-  border: 1px solid color-mix(in srgb, var(--c) 10%, transparent);
-  white-space: nowrap;
-  transition: transform 0.3s var(--ease-spring), background 0.3s, box-shadow 0.3s, border-color 0.3s;
+/* Outstanding CGI Question Pulse Outline */
+.mn-topic.cgi-pulse .mn-topic-body::before {
+  content: ''; position: absolute; inset: -4px;
+  border-radius: 18px; pointer-events: none;
+  border: 1px solid rgba(233,102,255,0.4);
+  animation: topicPulse 2.5s ease-in-out infinite;
 }
-.mn-topic:hover .mn-topic-inner {
-  transform: scale(1.1);
-  background: rgba(20,26,40,0.85);
-  box-shadow: 0 0 28px color-mix(in srgb, var(--c) 15%, transparent);
-  border-color: color-mix(in srgb, var(--c) 25%, transparent);
+@keyframes topicPulse {
+  0%, 100% { opacity: 0.2; transform: scale(0.98); box-shadow: 0 0 0px rgba(233,102,255,0); }
+  50% { opacity: 1; transform: scale(1); box-shadow: 0 0 15px rgba(233,102,255,0.3); inset: -6px; }
 }
-.mn-topic.selected .mn-topic-inner {
-  border-color: color-mix(in srgb, var(--c) 40%, transparent);
-  box-shadow: 0 0 35px color-mix(in srgb, var(--c) 25%, transparent);
-  background: rgba(20,26,40,0.9);
-}
-.mn.dragging .mn-topic-inner {
-  box-shadow: 0 0 35px color-mix(in srgb, var(--c) 30%, transparent) !important;
-}
+
 .mn-topic-dot {
-  width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0;
-  background: var(--c);
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--c); flex-shrink: 0;
   transition: transform 0.3s var(--ease-spring), box-shadow 0.3s;
 }
-.mn-topic:hover .mn-topic-dot { transform: scale(1.5); box-shadow: 0 0 8px var(--c); }
-.mn-topic-text {
-  font-size: 14px; font-weight: 500; color: var(--on-surface);
+.mn-topic.hov .mn-topic-dot,
+.mn-topic.path-active .mn-topic-dot {
+  transform: scale(1.5);
+  box-shadow: 0 0 10px var(--c);
+}
+.mn-topic-label {
+  font-size: 14px; font-weight: 500;
+  color: var(--on-surface);
   pointer-events: none;
 }
-.mn-topic-badge {
-  padding: 2px 8px; border-radius: var(--radius-full);
+.mn-topic-cgi {
+  padding: 2px 9px; border-radius: var(--radius-full);
   font-size: 10px; font-weight: 700; letter-spacing: 0.06em;
-  background: rgba(233,102,255,0.12); color: var(--tertiary);
-  animation: badgePulse 3s ease-in-out infinite;
+  background: rgba(233,102,255,0.1); color: var(--tertiary);
+  border: 1px solid rgba(233,102,255,0.15);
+  animation: cgiPulse 3s ease-in-out infinite;
 }
-@keyframes badgePulse {
+@keyframes cgiPulse {
   0%, 100% { box-shadow: 0 0 0 0 rgba(233,102,255,0); }
-  50%      { box-shadow: 0 0 0 5px rgba(233,102,255,0.1); }
+  50%      { box-shadow: 0 0 0 6px rgba(233,102,255,0.08); }
 }

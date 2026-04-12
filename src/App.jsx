@@ -10,6 +10,7 @@ import FlowBar from './components/FlowBar';
 import SearchModal from './components/SearchModal';
 import ReflectieModal from './components/ReflectieModal';
 import Particles from './components/Particles';
+import GlobalGlossary from './components/GlobalGlossary';
 import './App.css';
 
 export default function App() {
@@ -107,7 +108,6 @@ export default function App() {
       />
 
       <main className="main-canvas">
-        <GrowthSidebar selectedModule={selectedModule} onSelectModule={handleSelectModule} onGoHome={handleGoHome} />
 
         <MindmapCanvas
           selectedModule={selectedModule}
@@ -123,13 +123,14 @@ export default function App() {
           onToggle={setActiveCybok}
           panelOpen={!!selectedTopic}
         />
+
+        <GlobalGlossary />
       </main>
 
       {selectedTopic && (
-        <DetailPanel
-          topicId={selectedTopic}
+        <GrowthSidebar
+          selectedTopic={selectedTopic}
           onClose={handleCloseDetail}
-          onSelectTopic={handleSelectTopic}
         />
       )}
 
