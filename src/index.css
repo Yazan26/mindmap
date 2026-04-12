@@ -1,0 +1,83 @@
+/* ============================================================
+   CyBOK Mindmap CGI — Lumina Glass Design System (React)
+   ============================================================ */
+
+:root {
+  --surface: #0a0e17;
+  --surface-dim: #080c14;
+  --surface-container: #151925;
+  --surface-container-high: #1a1f2c;
+  --surface-container-highest: #202633;
+  --surface-variant: #202633;
+  --primary: #81ecff;
+  --primary-dim: #00d4ec;
+  --secondary: #45fec9;
+  --secondary-dim: #2cefbc;
+  --tertiary: #e966ff;
+  --tertiary-dim: #c500e6;
+  --on-surface: #ebedfb;
+  --on-surface-variant: #a7abb7;
+  --on-primary: #003840;
+  --outline: #727581;
+  --outline-variant: #444852;
+  --error: #ff716c;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
+  --radius-full: 999px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body, #root {
+  width: 100%; height: 100%; overflow: hidden;
+  background: var(--surface);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: 16px; line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: rgba(129, 236, 255, 0.25); color: #fff; }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--outline-variant); border-radius: var(--radius-full); }
+
+/* ============ ANIMATIONS ============ */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideInRight { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slideInLeft { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes scaleIn { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
+@keyframes nodeIn { from { opacity: 0; transform: translate(-50%, -50%) scale(0.5); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+@keyframes glowPulse {
+  0%, 100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.2); }
+}
+@keyframes gradientShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes centerGlow {
+  0%, 100% { box-shadow: 0 0 50px rgba(129,236,255,0.08), inset 0 1px 0 rgba(255,255,255,0.04); }
+  50% { box-shadow: 0 0 70px rgba(129,236,255,0.15), inset 0 1px 0 rgba(255,255,255,0.06); }
+}
+@keyframes questionPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(233,102,255,0); }
+  50% { box-shadow: 0 0 0 5px rgba(233,102,255,0.12); }
+}
+@keyframes particleFloat {
+  0% { transform: translate(0,0) scale(0); opacity: 0; }
+  10% { opacity: 0.7; transform: translate(calc(var(--dx)*0.1), calc(var(--dy)*0.1)) scale(1); }
+  90% { opacity: 0.7; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+}
+
+/* ============ PARTICLES ============ */
+.particle {
+  position: fixed; border-radius: 50%; pointer-events: none;
+  animation: particleFloat linear infinite;
+}

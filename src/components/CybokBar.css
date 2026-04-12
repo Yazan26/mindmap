@@ -1,0 +1,22 @@
+.cybok-bar {
+  position: fixed; bottom: 52px; left: 230px; right: 0; z-index: 50;
+  padding: 8px 16px;
+  background: rgba(10,14,23,0.82); backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(68,72,82,0.08);
+  transition: right 0.4s var(--ease-out-expo);
+}
+.cybok-bar-inner {
+  display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px;
+  scrollbar-width: none;
+}
+.cybok-bar-inner::-webkit-scrollbar { display: none; }
+.cybok-tag {
+  display: flex; align-items: center; gap: 6px;
+  padding: 5px 14px; border-radius: var(--radius-full);
+  font-size: 12px; font-weight: 500; white-space: nowrap;
+  cursor: pointer; border: 1px solid transparent;
+  transition: all 0.25s var(--ease-smooth);
+}
+.cybok-tag:hover { transform: translateY(-2px); background: rgba(32,38,51,0.7); }
+.cybok-tag.active { transform: translateY(-3px); }
+.tag-icon { font-size: 13px; }

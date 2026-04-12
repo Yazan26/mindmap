@@ -1,0 +1,32 @@
+.flow-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 80;
+  display: flex; align-items: center; justify-content: center;
+  gap: 16px; height: 52px; padding: 0 24px;
+  background: rgba(10,14,23,0.88); backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(68,72,82,0.08);
+  animation: slideUp 0.5s var(--ease-out-expo) 0.3s both;
+}
+.flow-btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 18px;
+  background: rgba(32,38,51,0.4); border: 1px solid rgba(68,72,82,0.12);
+  border-radius: var(--radius-md);
+  color: var(--on-surface-variant);
+  font-family: var(--font-body); font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: all 0.25s var(--ease-smooth);
+}
+.flow-btn:hover { color: var(--on-surface); border-color: rgba(129,236,255,0.18); background: rgba(32,38,51,0.65); transform: translateY(-2px); }
+.flow-btn:active { transform: translateY(0); }
+.flow-btn-accent {
+  background: rgba(233,102,255,0.08); border-color: rgba(233,102,255,0.15); color: var(--tertiary);
+}
+.flow-btn-accent:hover { background: rgba(233,102,255,0.14); border-color: rgba(233,102,255,0.35); }
+.flow-indicator { display: flex; align-items: center; gap: 5px; }
+.flow-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--outline-variant); cursor: pointer;
+  transition: all 0.3s var(--ease-spring);
+}
+.flow-dot.active { background: var(--primary); transform: scale(1.4); box-shadow: 0 0 10px rgba(129,236,255,0.4); }
+.flow-dot.passed { background: var(--secondary-dim); }
+.flow-dot:hover { transform: scale(1.5); }
