@@ -59,6 +59,9 @@
 .sidebar-cgi-card p {
   margin: 0; font-size: 15px; font-weight: 500;
   color: #fff; font-style: italic; line-height: 1.4;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .sidebar-block {

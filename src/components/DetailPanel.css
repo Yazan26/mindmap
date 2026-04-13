@@ -82,3 +82,13 @@
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
   font-size: 14px; color: var(--on-surface-variant); line-height: 1.6;
 }
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+  .detail-panel {
+    width: 100%;
+    top: 56px;
+    border-left: none;
+    animation: slideUp 0.45s var(--ease-out-expo);
+  }
+}

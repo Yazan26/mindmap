@@ -34,11 +34,24 @@
 /* Mobile Styles */
 @media (max-width: 768px) {
   .flow-bar {
-    padding: 0 12px;
-    gap: 8px;
+    padding: 0 8px;
+    gap: 6px;
   }
   .flow-btn {
-    padding: 6px 12px;
+    padding: 6px 8px;
     font-size: 11px;
+  }
+  .flow-btn span {
+    display: none;
+  }
+  .flow-btn-accent span {
+    display: inline;
+  }
+  .flow-indicator {
+    gap: 3px;
+  }
+  .flow-dot {
+    width: 6px;
+    height: 6px;
   }
 }

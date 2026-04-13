@@ -36,4 +36,14 @@
   .topbar-center {
     display: none;
   }
+  .topbar-name {
+    max-width: 140px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .btn-icon {
+    width: 32px;
+    height: 32px;
+  }
 }
