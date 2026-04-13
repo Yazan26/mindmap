@@ -27,3 +27,13 @@
 }
 .btn-icon:hover { background: var(--surface-container-highest); color: var(--primary); border-color: rgba(129,236,255,0.25); transform: scale(1.1); }
 .btn-icon:active { transform: scale(0.95); }
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+  .topbar {
+    padding: 0 16px;
+  }
+  .topbar-center {
+    display: none;
+  }
+}

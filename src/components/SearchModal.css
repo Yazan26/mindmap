@@ -47,3 +47,14 @@
 .sr-badge { padding: 3px 10px; border-radius: var(--radius-full); font-size: 11px; font-weight: 600; background: rgba(233,102,255,0.1); color: var(--tertiary); flex-shrink: 0; }
 .sr-empty { padding: 28px; text-align: center; color: var(--outline); }
 .hl { color: var(--primary); }
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+  .search-container {
+    width: 92%;
+    margin: 0 auto;
+  }
+  .search-input-wrap {
+    padding: 16px 20px;
+  }
+}

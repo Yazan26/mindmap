@@ -30,3 +30,15 @@
 .flow-dot.active { background: var(--primary); transform: scale(1.4); box-shadow: 0 0 10px rgba(129,236,255,0.4); }
 .flow-dot.passed { background: var(--secondary-dim); }
 .flow-dot:hover { transform: scale(1.5); }
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+  .flow-bar {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .flow-btn {
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+}
